@@ -1,10 +1,13 @@
 {
     "name": "@camp_candor/995.library",
-    "version": "1.0.12",
+    "version": "0.7.2",
     "private": true,
     "scripts": {
-        "dev": "npx tsx run.ts -t pivot",
-        "test": "ava"
+        "dev": "npx tsx run.ts",
+        "dev:pivot": "npx tsx run.ts -t pivot",
+        "dev:cauldron": "npx tsx run.ts -t cauldron",
+        "test": "ava",
+        "check:gauntlet": "ava test/gauntlet.verification.test.ts"
     },
     "ava": {
         "files": [
@@ -16,7 +19,8 @@
         },
         "nodeArguments": [
             "--import=tsx"
-        ]
+        ],
+        "concurrency": 1
     },
     "dependencies": {
         "@google/genai": "^1.34.0",
